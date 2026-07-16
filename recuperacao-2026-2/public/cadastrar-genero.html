@@ -91,12 +91,7 @@
                             <label>
                                 Nome:
                                 <br>
-                                <select name="" id="select_genero">
-                                    <option value="">Horror</option>
-                                    <option value="">Romance</option>
-                                    <option value="">Poesia</option>
-                                    <option value="">Fantasia</option>
-                                </select>
+                                <input name="nome" id="nome" maxlength="100" type="text">
                             </label>
                             
 
@@ -117,16 +112,13 @@
 </html>
 
 <script>
-    let vetor = []
 
     function limparFormulario() {
         document.getElementById("form_postagem").reset();
     }
 
     function cadastrar() {
-        let genero = select_genero.value
 
-        vetor.push(genero)
         var corpo = {
             nome: form_postagem.nome.value
         }

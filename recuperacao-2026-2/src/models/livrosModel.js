@@ -9,7 +9,8 @@ livro.titulo,
 livro.precoCompra,
 livro.precoVenda,
 autor.nome as nomeAutor,
-genero.nome as nomeGenero
+genero.nome as nomeGenero,
+livro.quantidade
  from livro join autor on autor.id = livro.fkAutor join genero on genero.id = livro.fkGenero;
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
@@ -18,10 +19,10 @@ genero.nome as nomeGenero
 
 
 
-function cadastrar(titulo, fkAutor, fkGenero, precoCompra, precoVenda) {
+function cadastrar(titulo, fkAutor, fkGenero, precoCompra, precoVenda, quantidade) {
 
     var instrucaoSql = `
-        INSERT INTO livro (titulo, fkAutor, fkGenero, precoCompra, precoVenda) VALUES ('${titulo}', '${fkAutor}', '${fkGenero}', '${precoCompra}', '${precoVenda}');
+        INSERT INTO livro (titulo, fkAutor, fkGenero, precoCompra, precoVenda, quantidade) VALUES ('${titulo}', '${fkAutor}', '${fkGenero}', '${precoCompra}', '${precoVenda}', '${quantidade}');
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
